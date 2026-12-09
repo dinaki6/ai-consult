@@ -177,3 +177,44 @@ body {
 .prose-case td {
   @apply border-b border-white/5 px-3 py-3 text-slate-300;
 }
+
+/* Author columns on the light blog article layout. */
+.prose-column > :first-child {
+  margin-top: 0;
+}
+
+.prose-column p {
+  @apply mt-5 text-[17px] leading-[1.8] text-slate-800 sm:text-lg;
+}
+
+.prose-column strong {
+  @apply font-bold text-blue-950;
+}
+
+.prose-column h2 {
+  @apply mt-10 text-2xl font-semibold text-blue-950;
+}
+
+.prose-column h3 {
+  @apply mt-8 text-xl font-semibold text-blue-950;
+}
+
+.prose-column :is(ul, ol) {
+  @apply mt-5 space-y-2 pl-6 text-[17px] leading-[1.8];
+}
+
+.prose-column ul {
+  @apply list-disc;
+}
+
+.prose-column ol {
+  @apply list-decimal;
+}
+
+.prose-column a {
+  @apply text-blue-800 underline underline-offset-4;
+}
+
+.prose-column blockquote {
+  @apply mt-5 border-l-2 border-teal-300 pl-4;
+}

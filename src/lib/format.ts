@@ -1,4 +1,4 @@
-export function formatDate(date: string): string {
+export function formatDate(date: string, timeZone?: string): string {
   if (!date) {
     return "";
   }
@@ -13,6 +13,7 @@ export function formatDate(date: string): string {
     day: "numeric",
     month: "long",
     year: "numeric",
+    timeZone,
   }).format(parsed);
 }
 
