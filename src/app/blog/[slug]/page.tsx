@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { BlogPostByline, BlogPostCover } from "@/components/blog-post";
+import { BlogPostByline, BlogPostCover, BlogPostTiming } from "@/components/blog-post";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
 import { blogPostPath, getBlogPost, getBlogPosts, isBlogPreview, type BlogPost } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
@@ -65,6 +65,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
   if (!post) notFound();
 
   const { cover, cta, related = [] } = post;
+  const titleOnCover = cover?.containsTitle === true;
   const url = postUrl(post);
   const schema = {
     "@context": "https://schema.org",
@@ -84,29 +85,43 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
   return (
     <article className="bg-white text-slate-800">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <div className="shell pb-16 pt-10 sm:pt-14 lg:pb-24">
-        <header className="mx-auto max-w-3xl">
-          <nav aria-label="Навигация по блогу">
+      <div className={titleOnCover ? "shell pb-16 pt-5 sm:pt-7 lg:pb-24" : "shell pb-16 pt-10 sm:pt-14 lg:pb-24"}>
+        <header>
+          <nav aria-label="Навигация по блогу" className="mx-auto max-w-3xl">
             <Link href="/blog" className="text-sm font-semibold text-blue-800 underline-offset-4 hover:underline">
               ← Вернуться в блог
             </Link>
           </nav>
-          <p className="mt-9 text-sm font-bold text-teal-800">{post.rubric}</p>
-          <h1 className="mt-3 text-[clamp(2rem,4.6vw,3.4rem)] font-semibold leading-[1.12] tracking-tight text-blue-950">
-            {post.title}
-          </h1>
-          <div className="mt-5">
-            <BlogPostByline byline={post.byline} date={post.date} readingTime={post.readingTime} />
+          <div className="mx-auto max-w-3xl">
+            {!titleOnCover && <p className="mt-9 text-sm font-bold text-teal-800">{post.rubric}</p>}
+            <h1 className={titleOnCover ? "sr-only" : "mt-3 text-[clamp(2rem,4.6vw,3.4rem)] font-semibold leading-[1.12] tracking-tight text-blue-950"}>
+              {post.title}
+            </h1>
+            {!titleOnCover && (
+              <div className="mt-5">
+                <BlogPostByline byline={post.byline} date={post.date} readingTime={post.readingTime} />
+              </div>
+            )}
           </div>
+          {cover && (
+            <div className={titleOnCover
+              ? "-mx-5 mt-4 sm:mx-auto sm:max-w-4xl sm:overflow-hidden sm:rounded-2xl sm:border sm:border-slate-200"
+              : "mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border border-slate-200 sm:mt-10"}
+            >
+              <BlogPostCover
+                cover={cover}
+                sizes={`(min-width: 960px) 896px, (min-width: 640px) calc(100vw - 64px), ${titleOnCover ? "100vw" : "calc(100vw - 40px)"}`}
+              />
+            </div>
+          )}
+          {titleOnCover && (
+            <div className="mx-auto mt-3 max-w-3xl">
+              <BlogPostTiming date={post.date} readingTime={post.readingTime} />
+            </div>
+          )}
         </header>
 
-        {cover && (
-          <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border border-slate-200 sm:mt-10">
-            <BlogPostCover cover={cover} sizes="(min-width: 960px) 896px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" />
-          </div>
-        )}
-
-        <div className="mx-auto mt-9 max-w-3xl sm:mt-12">
+        <div className={titleOnCover ? "mx-auto mt-5 max-w-3xl sm:mt-6" : "mx-auto mt-9 max-w-3xl sm:mt-12"}>
           <div className="prose-column">
             <MDXRemote
               source={post.content}

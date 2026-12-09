@@ -9,6 +9,7 @@ export type BlogCover = {
   alt: string;
   width: number;
   height: number;
+  containsTitle?: boolean;
 };
 
 type BlogLink = { title: string; href: string };

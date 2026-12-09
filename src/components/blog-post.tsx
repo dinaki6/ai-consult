@@ -22,15 +22,21 @@ export function BlogPostCover({ cover, sizes }: BlogPostCoverProps) {
   );
 }
 
+export function BlogPostTiming({ date, readingTime }: Pick<BlogPost, "date" | "readingTime">) {
+  return (
+    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-600">
+      {date ? <time dateTime={date}>{formatDate(date, "Europe/Moscow")}</time> : <span>На согласовании</span>}
+      <span aria-hidden="true">·</span>
+      <span>{readingTime}</span>
+    </p>
+  );
+}
+
 export function BlogPostByline({ byline, date, readingTime }: Pick<BlogPost, "byline" | "date" | "readingTime">) {
   return (
     <div className="space-y-2">
       <p className="font-semibold text-blue-950">{byline}</p>
-      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-600">
-        {date ? <time dateTime={date}>{formatDate(date, "Europe/Moscow")}</time> : <span>На согласовании</span>}
-        <span aria-hidden="true">·</span>
-        <span>{readingTime}</span>
-      </p>
+      <BlogPostTiming date={date} readingTime={readingTime} />
     </div>
   );
 }
