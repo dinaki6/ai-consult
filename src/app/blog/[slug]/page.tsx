@@ -10,6 +10,9 @@ import { getTopicsBySlugs } from "@/lib/topics";
 
 type BlogPostPageProps = { params: { slug: string } };
 
+const previewHost = process.env.VERCEL_ENV === "preview" ? process.env.VERCEL_URL : undefined;
+const socialOrigin = previewHost ? `https://${previewHost}` : SITE_URL;
+
 export function generateStaticParams() {
   return getBlogPosts().map(({ slug }) => ({ slug }));
 }
@@ -24,7 +27,7 @@ export function generateMetadata({ params }: BlogPostPageProps): Metadata {
 
   const url = postUrl(post);
   const image = post.cover && {
-    url: new URL(post.cover.src, SITE_URL).href,
+    url: new URL(post.cover.src, socialOrigin).href,
     width: post.cover.width,
     height: post.cover.height,
     alt: post.cover.alt,
@@ -37,7 +40,7 @@ export function generateMetadata({ params }: BlogPostPageProps): Metadata {
     robots: !post.date || isBlogPreview ? { index: false, follow: true } : undefined,
     openGraph: {
       type: "article",
-      url,
+      url: new URL(blogPostPath(post.slug), socialOrigin).href,
       title: post.title,
       description: post.description,
       siteName: "AI Consult",
@@ -75,7 +78,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
     author: { "@type": "Person", name: post.author },
     publisher: { "@type": "Organization", name: "AI Consult" },
     datePublished: post.date || undefined,
-    image: cover ? new URL(cover.src, SITE_URL).href : undefined,
+    image: cover ? new URL(cover.src, socialOrigin).href : undefined,
   };
 
   return (
