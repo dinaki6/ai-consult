@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import { AUTHOR_COLUMN_RUBRIC, AuthorColumnBanner } from "@/components/author-column-banner";
 import { BlogPostByline, BlogPostCover, BlogPostTiming } from "@/components/blog-post";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
 import { blogPostPath, getBlogPost, getBlogPosts, isBlogPreview, type BlogPost } from "@/lib/blog";
@@ -65,7 +66,9 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
   if (!post) notFound();
 
   const { cover, cta, related = [] } = post;
-  const titleOnCover = cover?.containsTitle === true;
+  const hasRubricBanner = post.rubric === AUTHOR_COLUMN_RUBRIC;
+  const titleOnCover = !hasRubricBanner && cover?.containsTitle === true;
+  const compactHeader = hasRubricBanner || titleOnCover;
   const url = postUrl(post);
   const schema = {
     "@context": "https://schema.org",
@@ -85,7 +88,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
   return (
     <article className="bg-white text-slate-800">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <div className={titleOnCover ? "shell pb-16 pt-5 sm:pt-7 lg:pb-24" : "shell pb-16 pt-10 sm:pt-14 lg:pb-24"}>
+      <div className={compactHeader ? "shell pb-16 pt-5 sm:pt-7 lg:pb-24" : "shell pb-16 pt-10 sm:pt-14 lg:pb-24"}>
         <header>
           <nav aria-label="Навигация по блогу" className="mx-auto max-w-3xl">
             <Link href="/blog" className="text-sm font-semibold text-blue-800 underline-offset-4 hover:underline">
@@ -93,8 +96,16 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             </Link>
           </nav>
           <div className="mx-auto max-w-3xl">
-            {!titleOnCover && <p className="mt-9 text-sm font-bold text-teal-800">{post.rubric}</p>}
-            <h1 className={titleOnCover ? "sr-only" : "mt-3 text-[clamp(2rem,4.6vw,3.4rem)] font-semibold leading-[1.12] tracking-tight text-blue-950"}>
+            {hasRubricBanner && (
+              <div className="mt-4">
+                <AuthorColumnBanner />
+              </div>
+            )}
+            {!compactHeader && <p className="mt-9 text-sm font-bold text-teal-800">{post.rubric}</p>}
+            <h1 className={titleOnCover
+              ? "sr-only"
+              : `${hasRubricBanner ? "mt-5 sm:mt-6" : "mt-3"} text-[clamp(2rem,4.6vw,3.4rem)] font-semibold leading-[1.12] tracking-tight text-blue-950`}
+            >
               {post.title}
             </h1>
             {!titleOnCover && (
@@ -103,7 +114,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
               </div>
             )}
           </div>
-          {cover && (
+          {cover && !hasRubricBanner && (
             <div className={titleOnCover
               ? "-mx-5 mt-4 sm:mx-auto sm:max-w-4xl sm:overflow-hidden sm:rounded-2xl sm:border sm:border-slate-200"
               : "mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border border-slate-200 sm:mt-10"}
@@ -121,7 +132,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
           )}
         </header>
 
-        <div className={titleOnCover ? "mx-auto mt-5 max-w-3xl sm:mt-6" : "mx-auto mt-9 max-w-3xl sm:mt-12"}>
+        <div className={compactHeader ? "mx-auto mt-5 max-w-3xl sm:mt-6" : "mx-auto mt-9 max-w-3xl sm:mt-12"}>
           <div className="prose-column">
             <MDXRemote
               source={post.content}
