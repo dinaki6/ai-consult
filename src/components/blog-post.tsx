@@ -7,9 +7,10 @@ import { formatDate } from "@/lib/format";
 type BlogPostCoverProps = {
   cover: BlogCover;
   sizes: string;
+  className?: string;
 };
 
-export function BlogPostCover({ cover, sizes }: BlogPostCoverProps) {
+export function BlogPostCover({ cover, sizes, className = "block h-auto w-full" }: BlogPostCoverProps) {
   return (
     <Image
       src={cover.src}
@@ -17,7 +18,7 @@ export function BlogPostCover({ cover, sizes }: BlogPostCoverProps) {
       width={cover.width}
       height={cover.height}
       sizes={sizes}
-      className="block h-auto w-full"
+      className={className}
     />
   );
 }
@@ -44,17 +45,12 @@ export function BlogPostByline({ byline, date, readingTime }: Pick<BlogPost, "by
 export function BlogPostCard({ post }: { post: BlogPost }) {
   const href = blogPostPath(post.slug);
   const cardCover = post.cardCover ?? post.cover;
+  const cropCardCover = Boolean(post.cardCover);
 
   return (
     <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
-      <div className={cardCover ? "grid md:grid-cols-2 md:items-center" : ""}>
-        {cardCover && (
-          <BlogPostCover
-            cover={cardCover}
-            sizes="(min-width: 1088px) 512px, (min-width: 768px) calc(50vw - 32px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
-          />
-        )}
-        <div className="max-w-3xl p-6 sm:p-9">
+      <div className={cardCover ? "grid md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" : ""}>
+        <div className="max-w-3xl p-6 sm:p-8 lg:p-9">
           <p className="text-sm font-semibold text-teal-800">{post.rubric}</p>
           <h2 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-blue-950 sm:text-3xl">
             {post.title}
@@ -70,6 +66,19 @@ export function BlogPostCard({ post }: { post: BlogPost }) {
             Читать статью <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
           </Link>
         </div>
+        {cardCover && (
+          <div className={cropCardCover ? "relative aspect-[4/3] overflow-hidden bg-sky-50 md:aspect-auto" : "self-center"}>
+            <BlogPostCover
+              cover={cardCover}
+              sizes={cropCardCover
+                ? "(min-width: 768px) 800px, (min-width: 640px) calc(133vw - 85px), calc(133vw - 54px)"
+                : "(min-width: 1088px) 410px, (min-width: 768px) calc(40vw - 26px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"}
+              className={cropCardCover
+                ? "absolute inset-0 h-full w-full object-cover object-right md:object-[93%_center] lg:object-right"
+                : undefined}
+            />
+          </div>
+        )}
       </div>
     </article>
   );
