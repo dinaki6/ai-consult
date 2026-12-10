@@ -26,6 +26,7 @@ type BlogFrontmatter = {
   seoTitle: string;
   description: string;
   cover?: BlogCover;
+  cardCover?: BlogCover;
   cta?: { text: string; label: string; href: string };
   related?: BlogLink[];
 };

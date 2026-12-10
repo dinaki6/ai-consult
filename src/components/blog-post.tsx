@@ -43,13 +43,14 @@ export function BlogPostByline({ byline, date, readingTime }: Pick<BlogPost, "by
 
 export function BlogPostCard({ post }: { post: BlogPost }) {
   const href = blogPostPath(post.slug);
+  const cardCover = post.cardCover ?? post.cover;
 
   return (
     <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
-      <div className={post.cover ? "grid md:grid-cols-2 md:items-center" : ""}>
-        {post.cover && (
+      <div className={cardCover ? "grid md:grid-cols-2 md:items-center" : ""}>
+        {cardCover && (
           <BlogPostCover
-            cover={post.cover}
+            cover={cardCover}
             sizes="(min-width: 1088px) 512px, (min-width: 768px) calc(50vw - 32px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
           />
         )}
