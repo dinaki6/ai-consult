@@ -69,6 +69,9 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
   const hasRubricBanner = post.rubric === AUTHOR_COLUMN_RUBRIC;
   const titleOnCover = !hasRubricBanner && cover?.containsTitle === true;
   const compactHeader = hasRubricBanner || titleOnCover;
+  const headingClass = hasRubricBanner
+    ? "mt-3.5 text-balance text-[clamp(1.625rem,7vw,1.875rem)] leading-[1.24] sm:mt-4 sm:text-[clamp(1.875rem,4vw,2.5rem)]"
+    : "mt-3 text-[clamp(2rem,4.6vw,3.4rem)] leading-[1.12]";
   const url = postUrl(post);
   const schema = {
     "@context": "https://schema.org",
@@ -102,14 +105,11 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
               </div>
             )}
             {!compactHeader && <p className="mt-9 text-sm font-bold text-teal-800">{post.rubric}</p>}
-            <h1 className={titleOnCover
-              ? "sr-only"
-              : `${hasRubricBanner ? "mt-5 sm:mt-6" : "mt-3"} text-[clamp(2rem,4.6vw,3.4rem)] font-semibold leading-[1.12] tracking-tight text-blue-950`}
-            >
+            <h1 className={titleOnCover ? "sr-only" : `${headingClass} font-semibold tracking-tight text-blue-950`}>
               {post.title}
             </h1>
             {!titleOnCover && (
-              <div className="mt-5">
+              <div className={hasRubricBanner ? "mt-3" : "mt-5"}>
                 <BlogPostByline byline={post.byline} date={post.date} readingTime={post.readingTime} />
               </div>
             )}
@@ -132,7 +132,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
           )}
         </header>
 
-        <div className={compactHeader ? "mx-auto mt-5 max-w-3xl sm:mt-6" : "mx-auto mt-9 max-w-3xl sm:mt-12"}>
+        <div className={`mx-auto max-w-3xl ${hasRubricBanner ? "mt-4" : titleOnCover ? "mt-5 sm:mt-6" : "mt-9 sm:mt-12"}`}>
           <div className="prose-column">
             <MDXRemote
               source={post.content}
