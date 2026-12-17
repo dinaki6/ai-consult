@@ -57,18 +57,18 @@ export default function ArticlePage({ params }: ArticlePageProps) {
     >
       {related.length > 0 && (
         <div className="mt-16">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">Читайте также</p>
+          <p className="meta text-muted">Читайте также</p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {related.map((item) => (
               <Link
                 key={item.slug}
                 href={`/articles/${item.slug}`}
-                className="group rounded-xl border border-white/10 bg-white/[0.02] p-5 transition hover:border-wine/35 hover:bg-white/[0.035]"
+                className="group rounded-xl border border-line bg-surface p-5 transition hover:border-accent hover:shadow-card"
               >
-                <p className="text-[15px] font-medium leading-snug text-white transition group-hover:text-wine-soft">
+                <p className="text-[15px] font-medium leading-snug text-ink transition group-hover:text-accent">
                   {item.title}
                 </p>
-                <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-slate-500">{item.readingTime}</p>
+                <p className="mt-2 meta text-muted">{item.readingTime}</p>
               </Link>
             ))}
           </div>

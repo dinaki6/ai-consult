@@ -2,219 +2,72 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #29292D;
-  --foreground: #f2eff0;
-}
+@layer base {
+  :root {
+    --canvas: #f5f7fa;
+    --surface: #fff;
+    --ink: #142b45;
+    --copy: #30455b;
+    --muted: #526578;
+    --line: #d7e1e8;
+    --control: #75899c;
+    --accent: #086f73;
+    --active: #05565a;
+    --tint: #e5f3f2;
+    --inverse-muted: #dbe8f0;
+    --inverse-accent: #9be0d9;
+    --inverse-line: #496171;
+    --inverse-marker: #67c9bd;
+    --shadow-card: 0 8px 28px -12px rgb(20 43 69 / 16%);
+  }
 
-* {
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-feature-settings: "ss01" on, "cv11" on;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-::selection {
-  background: #6B1428;
-  color: #ffffff;
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #29292D;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #4A4A52;
-  border: 2px solid #29292D;
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #6B1428;
+  * { @apply border-line; }
+  body { @apply bg-surface text-ink; overflow-wrap: anywhere; }
+  h1, h2, h3 { text-wrap: balance; }
+  ::selection { @apply bg-accent text-surface; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
+  :focus { scroll-margin-block: 6rem 1rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
 }
 
 @layer components {
-  .shell {
-    @apply mx-auto w-full max-w-shell px-5 sm:px-8;
-  }
-
-  .label-mono {
-    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-wine-soft/80;
-  }
-
-  .panel {
-    @apply rounded-2xl border border-white/10 bg-white/[0.02];
-  }
-
+  .shell { @apply mx-auto w-full max-w-shell px-5 sm:px-8; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.12em] text-accent; }
+  .meta { @apply text-[13px] font-medium leading-5; }
+  .panel { @apply rounded-2xl border border-line bg-surface shadow-card; }
+  .card-link { @apply panel transition hover:border-accent; }
   .btn {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-semibold transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine-soft/60 focus-visible:ring-offset-2 focus-visible:ring-offset-graphite;
+    @apply inline-flex items-center justify-center gap-3 rounded-lg px-6 py-3.5 text-[15px] font-bold transition-colors;
   }
+  .btn-primary { @apply btn bg-accent text-surface hover:bg-active; }
+  .btn-ghost { @apply btn border border-control bg-surface text-ink hover:border-accent hover:bg-tint hover:text-active; }
+  .field { @apply w-full rounded-lg border border-control bg-surface px-4 py-3 text-copy placeholder:text-muted focus:border-accent; }
+  .hairline { @apply h-px w-full bg-line; }
+  .section-link { @apply inline-flex items-center gap-2 py-2 text-sm font-bold text-accent underline-offset-4 hover:text-active hover:underline; }
 
-  .btn-primary {
-    @apply btn bg-wine text-white shadow-[0_0_30px_-8px_rgba(107,20,40,0.6)] hover:bg-wine-hover hover:shadow-[0_0_40px_-6px_rgba(107,20,40,0.75)];
-  }
-
-  .btn-ghost {
-    @apply btn border border-white/15 bg-white/[0.02] text-white hover:border-wine-soft/40 hover:bg-white/[0.05] hover:text-wine-soft;
-  }
-
-  .field {
-    @apply w-full rounded-xl border border-white/10 bg-graphite-800/80 px-4 py-3.5 text-sm text-white placeholder:text-slate-500 transition focus:border-wine-soft/60 focus:outline-none focus:ring-2 focus:ring-wine-soft/15;
-  }
-
-  .hairline {
-    @apply h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent;
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* MDX / article typography                                            */
-/* ------------------------------------------------------------------ */
-
-.prose-case > *:first-child {
-  margin-top: 0;
-}
-
-.prose-case h1,
-.prose-case h2.case-section-title {
-  @apply mb-5 mt-14 flex items-start gap-4 text-[1.6rem] font-semibold leading-tight tracking-tight text-white sm:text-[1.9rem];
-}
-
-.prose-case h1::before,
-.prose-case h2.case-section-title::before {
-  content: "";
-  @apply mt-1.5 block h-7 w-[3px] shrink-0 rounded-full bg-wine;
-  box-shadow: 0 0 18px rgba(200, 131, 139, 0.45);
-}
-
-.prose-case h2 {
-  @apply mb-4 mt-10 text-xl font-semibold tracking-tight text-white sm:text-2xl;
-}
-
-.prose-case h3 {
-  @apply mb-3 mt-8 text-lg font-semibold text-white;
-}
-
-.prose-case p {
-  @apply mt-5 text-[17px] leading-8 text-slate-300;
-}
-
-.prose-case strong {
-  @apply font-semibold text-white;
-}
-
-.prose-case a {
-  @apply text-wine-soft underline decoration-wine-soft/40 underline-offset-4 transition hover:decoration-wine-soft;
-}
-
-.prose-case ul {
-  @apply mt-5 space-y-3 pl-0;
-}
-
-.prose-case ul li {
-  @apply relative list-none pl-6 text-[16px] leading-7 text-slate-300;
-}
-
-.prose-case ul li::before {
-  content: "";
-  @apply absolute left-0 top-[0.72em] h-1.5 w-1.5 rounded-full bg-wine-soft;
-  box-shadow: 0 0 10px rgba(200, 131, 139, 0.55);
-}
-
-.prose-case ol {
-  @apply mt-5 list-decimal space-y-3 pl-6 text-[16px] leading-7 text-slate-300;
-}
-
-.prose-case ol li::marker {
-  @apply font-mono text-sm text-wine-soft;
-}
-
-.prose-case blockquote {
-  @apply my-8 rounded-r-xl border-l-2 border-wine bg-wine/[0.08] px-6 py-5 text-lg italic leading-8 text-slate-200;
-}
-
-.prose-case blockquote p {
-  @apply m-0;
-}
-
-.prose-case hr {
-  @apply my-10 border-white/10;
-}
-
-.prose-case code {
-  @apply rounded-md border border-white/10 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[0.85em] text-wine-soft;
-}
-
-.prose-case pre {
-  @apply my-6 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-5;
-}
-
-.prose-case pre code {
-  @apply border-0 bg-transparent p-0 text-sm text-slate-200;
-}
-
-.prose-case table {
-  @apply my-6 w-full border-collapse text-left text-sm;
-}
-
-.prose-case th {
-  @apply border-b border-white/15 px-3 py-3 font-mono text-[11px] uppercase tracking-wider text-wine-soft/80;
-}
-
-.prose-case td {
-  @apply border-b border-white/5 px-3 py-3 text-slate-300;
-}
-
-/* Author columns on the light blog article layout. */
-.prose-column > :first-child {
-  margin-top: 0;
-}
-
-.prose-column p {
-  @apply mt-5 text-[17px] leading-[1.8] text-slate-800 sm:text-lg;
-}
-
-.prose-column strong {
-  @apply font-bold text-blue-950;
-}
-
-.prose-column h2 {
-  @apply mt-10 text-2xl font-semibold text-blue-950;
-}
-
-.prose-column h3 {
-  @apply mt-8 text-xl font-semibold text-blue-950;
-}
-
-.prose-column :is(ul, ol) {
-  @apply mt-5 space-y-2 pl-6 text-[17px] leading-[1.8];
-}
-
-.prose-column ul {
-  @apply list-disc;
-}
-
-.prose-column ol {
-  @apply list-decimal;
-}
-
-.prose-column a {
-  @apply text-blue-800 underline underline-offset-4;
-}
-
-.prose-column blockquote {
-  @apply mt-5 border-l-2 border-teal-300 pl-4;
+  .prose-case, .prose-column { @apply text-[17px] leading-[1.8] text-copy sm:text-lg sm:leading-[1.8]; }
+  :is(.prose-case, .prose-column) > :first-child { margin-top: 0; }
+  :is(.prose-case, .prose-column) :is(h1, h2) { @apply mb-4 mt-12 text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl; }
+  :is(.prose-case, .prose-column) h3 { @apply mb-3 mt-8 text-xl font-bold text-ink; }
+  :is(.prose-case, .prose-column) p { @apply mt-5; }
+  :is(.prose-case, .prose-column) strong { @apply font-bold text-ink; }
+  :is(.prose-case, .prose-column) a { @apply font-semibold text-accent underline underline-offset-4 hover:text-active; }
+  :is(.prose-case, .prose-column) :is(ul, ol) { @apply mt-5 space-y-2 pl-6; }
+  :is(.prose-case, .prose-column) ul { @apply list-disc; }
+  :is(.prose-case, .prose-column) ol { @apply list-decimal; }
+  :is(.prose-case, .prose-column) li::marker { @apply font-bold text-accent; }
+  :is(.prose-case, .prose-column) blockquote { @apply my-8 rounded-r-xl border-l-4 border-accent bg-tint p-5 text-ink sm:p-7; }
+  :is(.prose-case, .prose-column) blockquote > :first-child { @apply mt-0; }
+  :is(.prose-case, .prose-column) hr { @apply my-10 border-line; }
+  :is(.prose-case, .prose-column) code { @apply rounded bg-canvas px-1 py-0.5 font-mono text-[0.9em] text-active; }
+  :is(.prose-case, .prose-column) pre { @apply my-6 overflow-auto rounded-xl border bg-canvas p-5; }
+  :is(.prose-case, .prose-column) pre code { @apply p-0 text-sm text-copy; }
+  :is(.prose-case, .prose-column) table { @apply my-6 w-full border-collapse text-left text-sm leading-6; }
+  :is(.prose-case, .prose-column) :is(th, td) { @apply border-b border-line p-2 align-top sm:p-3; }
+  :is(.prose-case, .prose-column) th { @apply bg-tint font-bold text-ink; }
 }

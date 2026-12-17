@@ -1,0 +1,52 @@
+.illustrated {
+  --paper: 248 252 254;
+  min-height: 326px;
+  background: rgb(var(--paper));
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: 70% top;
+}
+
+.illustrated::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(var(--paper) / .99), rgb(var(--paper) / .91) 40%, rgb(var(--paper) / .83) 60%, transparent 78%);
+  pointer-events: none;
+}
+
+.illustrated > div { z-index: 1; }
+.illustrated :is(.heading, .opening) { width: 65%; }
+.opening {
+  margin-top: 13px;
+  font-size: 14px;
+  line-height: 1.65;
+  letter-spacing: normal;
+  color: var(--copy);
+}
+
+@media (min-width: 720px) and (max-width: 1023px) {
+  .opening { font-size: 13px; }
+  .cover { background-position: 73% top; }
+}
+
+/* On narrow cards the portrait stays alongside the title, above the full-width text. */
+@media (max-width: 719px) {
+  .illustrated .cover {
+    height: 235px;
+    background-position: 75% top;
+  }
+  .illustrated::after {
+    height: 235px;
+    background:
+      linear-gradient(0deg, rgb(var(--paper)) 0%, transparent 48%),
+      linear-gradient(90deg, rgb(var(--paper)) 0%, rgb(var(--paper) / .91) 59%, transparent 74%);
+  }
+  .illustrated .heading { width: 64%; min-height: 174px; }
+  .illustrated .opening { width: 100%; }
+}

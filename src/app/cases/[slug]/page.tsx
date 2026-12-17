@@ -54,35 +54,31 @@ export default function CasePage({ params }: CasePageProps) {
 
   return (
     <article>
-      <section className="relative overflow-hidden border-b border-white/[0.06]">
-        <div className="pointer-events-none absolute inset-0 bg-grid-lines bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_80%_at_25%_0%,#000_20%,transparent_100%)]" />
-        <div className="pointer-events-none absolute -top-40 left-1/3 h-[380px] w-[520px] rounded-full bg-wine/[0.18] blur-[110px]" />
-
+      <section className="relative bg-canvas border-b border-line">
         <div className="shell relative py-14 lg:py-20">
-          <nav aria-label="Хлебные крошки" className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
-            <Link href="/" className="transition hover:text-wine-soft">
+          <nav aria-label="Хлебные крошки" className="flex flex-wrap items-center gap-2 meta text-muted">
+            <Link href="/" className="transition hover:text-accent">
               Главная
             </Link>
-            <span className="text-slate-700">/</span>
-            <Link href="/cases" className="transition hover:text-wine-soft">
+            <span className="text-copy">/</span>
+            <Link href="/cases" className="transition hover:text-accent">
               Кейсы
             </Link>
-            <span className="text-slate-700">/</span>
-            <span className="max-w-[220px] truncate text-slate-300">{caseItem.title}</span>
+            <span className="text-copy">/</span>
+            <span className="text-copy">{caseItem.title}</span>
           </nav>
-
           <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
-              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-wine-soft/80">
-                <span className="h-1.5 w-1.5 rounded-full bg-wine-soft shadow-[0_0_10px_rgba(200,131,139,0.9)]" />
+              <div className="flex items-center gap-2 meta text-accent">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                 Кейс · {caseItem.client}
               </div>
-              <h1 className="mt-5 max-w-3xl text-[clamp(2.1rem,4.8vw,3.6rem)] font-semibold leading-[1.07] tracking-[-0.03em] text-white">
+              <h1 className="mt-5 max-w-3xl text-[clamp(2.1rem,4.8vw,3.6rem)] font-semibold leading-[1.07] tracking-[-0.03em] text-ink">
                 {caseItem.title}
               </h1>
-              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 meta text-muted">
                 <span>
-                  Клиент: <span className="text-slate-300">{caseItem.client}</span>
+                  Клиент: <span className="text-copy">{caseItem.client}</span>
                 </span>
                 {date && <span>{date}</span>}
               </div>
@@ -95,33 +91,30 @@ export default function CasePage({ params }: CasePageProps) {
           </div>
 
           {metrics.length > 0 && (
-            <dl className={`mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 ${metricsGridClass}`}>
+            <dl className={`mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line ${metricsGridClass}`}>
               {metrics.map((metric) => (
-                <div key={`${metric.label}-${metric.value}`} className="bg-graphite-800 px-6 py-5">
-                  <dt className="font-mono text-[9px] uppercase leading-4 tracking-[0.16em] text-slate-500">{metric.label}</dt>
-                  <dd className="mt-2 text-[28px] font-semibold tracking-tight text-wine-soft">{metric.value}</dd>
+                <div key={`${metric.label}-${metric.value}`} className="bg-surface px-6 py-5">
+                  <dt className="meta text-muted">{metric.label}</dt>
+                  <dd className="mt-2 text-[28px] font-semibold tracking-tight text-accent">{metric.value}</dd>
                 </div>
               ))}
             </dl>
           )}
         </div>
       </section>
-
       <section className="shell py-16 lg:py-24">
         <div className="mx-auto max-w-3xl">
           <div className="mb-10 flex items-center gap-3">
-            <span className="h-px w-10 bg-wine/60" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">Разбор проекта</span>
+            <span className="h-px w-10 bg-accent" />
+            <span className="meta text-muted">Разбор проекта</span>
           </div>
-
           <div className="prose-case">
             <MDXRemote source={caseItem.content} components={mdxComponents} />
           </div>
-
-          <div className="mt-16 flex flex-col gap-6 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-16 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
             <Link
               href="/cases"
-              className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400 transition hover:text-wine-soft"
+              className="inline-flex flex-wrap items-center gap-2 meta text-muted transition hover:text-accent"
             >
               ← Все кейсы
             </Link>
@@ -134,11 +127,11 @@ export default function CasePage({ params }: CasePageProps) {
       </section>
 
       {otherCases.length > 0 && (
-        <section className="border-t border-white/[0.06]">
+        <section className="border-t border-line">
           <div className="shell py-14 lg:py-20">
             <div className="flex items-center justify-between">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">Другие кейсы</p>
-              <Link href="/cases" className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500 transition hover:text-wine-soft">
+              <p className="meta text-muted">Другие кейсы</p>
+              <Link href="/cases" className="meta text-muted transition hover:text-accent">
                 Смотреть все →
               </Link>
             </div>
@@ -147,15 +140,15 @@ export default function CasePage({ params }: CasePageProps) {
                 <Link
                   key={item.slug}
                   href={`/cases/${item.slug}`}
-                  className="group flex items-center justify-between gap-6 rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition hover:border-wine/40 hover:bg-white/[0.035]"
+                  className="group flex items-center justify-between gap-6 rounded-2xl border border-line bg-surface p-6 transition hover:border-accent hover:shadow-card"
                 >
                   <div>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-wine-soft/70">{item.client}</p>
-                    <p className="mt-2 text-lg font-semibold leading-snug text-white transition group-hover:text-wine-soft">
+                    <p className="meta text-accent">{item.client}</p>
+                    <p className="mt-2 text-lg font-semibold leading-snug text-ink transition group-hover:text-accent">
                       {item.title}
                     </p>
                   </div>
-                  <ArrowUpRight className="h-5 w-5 shrink-0 text-slate-500 transition group-hover:text-wine-soft" />
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-muted transition group-hover:text-accent" />
                 </Link>
               ))}
             </div>
