@@ -46,44 +46,39 @@ export default function TopicPage({ params }: TopicPageProps) {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-white/[0.06]">
-        <div className="pointer-events-none absolute inset-0 bg-grid-lines bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_80%_at_25%_0%,#000_20%,transparent_100%)]" />
-        <div className="pointer-events-none absolute -top-40 left-1/3 h-[360px] w-[520px] rounded-full bg-wine/[0.18] blur-[110px]" />
-
+      <section className="relative bg-canvas border-b border-line">
         <div className="shell relative py-14 lg:py-20">
           <nav
             aria-label="Хлебные крошки"
-            className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500"
+            className="flex flex-wrap items-center gap-2 meta text-muted"
           >
-            <Link href="/" className="transition hover:text-wine-soft">
+            <Link href="/" className="transition hover:text-accent">
               Главная
             </Link>
-            <span className="text-slate-700">/</span>
-            <Link href="/topics" className="transition hover:text-wine-soft">
+            <span className="text-copy">/</span>
+            <Link href="/topics" className="transition hover:text-accent">
               Темы
             </Link>
-            <span className="text-slate-700">/</span>
-            <span className="text-slate-300">{topic.title}</span>
+            <span className="text-copy">/</span>
+            <span className="text-copy">{topic.title}</span>
           </nav>
-
           <div className="mt-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-wine-soft/80">
-                <span className="h-1.5 w-1.5 rounded-full bg-wine-soft shadow-[0_0_10px_rgba(200,131,139,0.9)]" />
+              <div className="flex items-center gap-2 meta text-accent">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                 Тема · {total} {materialWord}
               </div>
-              <h1 className="mt-5 text-[clamp(2.1rem,4.8vw,3.5rem)] font-semibold leading-[1.07] tracking-[-0.03em] text-white">
+              <h1 className="mt-5 text-[clamp(2.1rem,4.8vw,3.5rem)] font-semibold leading-[1.07] tracking-[-0.03em] text-ink">
                 {topic.title}
               </h1>
-              <p className="mt-5 text-[16px] leading-7 text-slate-400">{topic.description}</p>
+              <p className="mt-5 text-[16px] leading-7 text-muted">{topic.description}</p>
             </div>
-
             <div className="flex flex-wrap gap-2">
               {otherTopics.map((item) => (
                 <Link
                   key={item.slug}
                   href={`/topics/${item.slug}`}
-                  className="rounded-full border border-white/10 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400 transition hover:border-wine/40 hover:text-wine-soft"
+                  className="rounded-full border border-line px-3 py-1.5 meta text-muted transition hover:border-accent hover:text-accent"
                 >
                   {item.title}
                 </Link>
@@ -95,9 +90,9 @@ export default function TopicPage({ params }: TopicPageProps) {
 
       {articles.length > 0 && (
         <section className="shell py-14 lg:py-20">
-          <div className="flex items-center justify-between border-b border-white/[0.08] pb-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">Статьи</p>
-            <Link href="/articles" className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500 transition hover:text-wine-soft">
+          <div className="flex items-center justify-between border-b border-line pb-5">
+            <p className="meta text-muted">Статьи</p>
+            <Link href="/articles" className="meta text-muted transition hover:text-accent">
               Все статьи →
             </Link>
           </div>
@@ -111,13 +106,13 @@ export default function TopicPage({ params }: TopicPageProps) {
 
       {guides.length > 0 && (
         <section className="shell pb-16 lg:pb-24">
-          <div className="flex items-center justify-between border-b border-white/[0.08] pb-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">Из базы знаний</p>
-            <Link href="/knowledge" className="font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500 transition hover:text-wine-soft">
+          <div className="flex items-center justify-between border-b border-line pb-5">
+            <p className="meta text-muted">Из базы знаний</p>
+            <Link href="/knowledge" className="meta text-muted transition hover:text-accent">
               Все руководства →
             </Link>
           </div>
-          <div className="border-t border-white/[0.07]">
+          <div className="border-t border-line">
             {guides.map((guide) => (
               <GuideRow key={guide.slug} guide={guide} />
             ))}
@@ -127,10 +122,10 @@ export default function TopicPage({ params }: TopicPageProps) {
 
       {total === 0 && (
         <section className="shell py-16 lg:py-24">
-          <div className="rounded-2xl border border-dashed border-white/15 p-12 text-center">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-wine-soft">in progress</p>
-            <h2 className="mt-4 text-xl font-semibold text-white">Материалы по теме готовятся</h2>
-            <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-slate-400">
+          <div className="rounded-2xl border border-dashed border-line p-12 text-center">
+            <p className="meta text-accent">in progress</p>
+            <h2 className="mt-4 text-xl font-semibold text-ink">Материалы по теме готовятся</h2>
+            <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-muted">
               Пока посмотрите другие направления или наши кейсы.
             </p>
             <Link href="/cases" className="btn-ghost mt-6 !py-2.5 text-xs">
@@ -142,13 +137,12 @@ export default function TopicPage({ params }: TopicPageProps) {
       )}
 
       <section className="shell pb-20 lg:pb-28">
-        <div className="relative overflow-hidden rounded-3xl border border-wine/20 bg-gradient-to-br from-wine/[0.20] via-white/[0.02] to-transparent px-7 py-10 sm:px-10">
-          <div className="pointer-events-none absolute -right-24 -top-32 h-[280px] w-[280px] rounded-full bg-wine/25 blur-[90px]" />
+        <div className="relative overflow-hidden rounded-3xl border border-line bg-tint px-7 py-10 sm:px-10">
           <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-wine-soft/80">Практика</p>
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white">Нужен разбор вашего процесса?</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-400">
+              <p className="meta text-accent">Практика</p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink">Нужен разбор вашего процесса?</h2>
+              <p className="mt-2 text-sm leading-6 text-muted">
                 Найдём сценарии автоматизации и оценим эффект до старта.
               </p>
             </div>

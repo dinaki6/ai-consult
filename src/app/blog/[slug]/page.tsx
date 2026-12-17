@@ -89,12 +89,12 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
   };
 
   return (
-    <article className="bg-white text-slate-800">
+    <article className="bg-surface text-copy">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <div className={compactHeader ? "shell pb-16 pt-5 sm:pt-7 lg:pb-24" : "shell pb-16 pt-10 sm:pt-14 lg:pb-24"}>
         <header>
           <nav aria-label="Навигация по блогу" className="mx-auto max-w-3xl">
-            <Link href="/blog" className="text-sm font-semibold text-blue-800 underline-offset-4 hover:underline">
+            <Link href="/blog" className="text-sm font-semibold text-accent underline-offset-4 hover:underline">
               ← Вернуться в блог
             </Link>
           </nav>
@@ -104,8 +104,8 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                 <AuthorColumnBanner />
               </div>
             )}
-            {!compactHeader && <p className="mt-9 text-sm font-bold text-teal-800">{post.rubric}</p>}
-            <h1 className={titleOnCover ? "sr-only" : `${headingClass} font-semibold tracking-tight text-blue-950`}>
+            {!compactHeader && <p className="mt-9 text-sm font-bold text-accent">{post.rubric}</p>}
+            <h1 className={titleOnCover ? "sr-only" : `${headingClass} font-semibold tracking-tight text-ink`}>
               {post.title}
             </h1>
             {!titleOnCover && (
@@ -116,8 +116,8 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
           {cover && !hasRubricBanner && (
             <div className={titleOnCover
-              ? "-mx-5 mt-4 sm:mx-auto sm:max-w-4xl sm:overflow-hidden sm:rounded-2xl sm:border sm:border-slate-200"
-              : "mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border border-slate-200 sm:mt-10"}
+              ? "-mx-5 mt-4 sm:mx-auto sm:max-w-4xl sm:overflow-hidden sm:rounded-2xl sm:border sm:border-line"
+              : "mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border border-line sm:mt-10"}
             >
               <BlogPostCover
                 cover={cover}
@@ -131,7 +131,6 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
           )}
         </header>
-
         <div className={`mx-auto max-w-3xl ${hasRubricBanner ? "mt-4" : titleOnCover ? "mt-5 sm:mt-6" : "mt-9 sm:mt-12"}`}>
           <div className="prose-column">
             <MDXRemote
@@ -141,11 +140,11 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
 
           {cta && (
-            <aside className="mt-12 rounded-2xl border border-teal-200 bg-teal-50 p-5 sm:p-7">
-              <p className="max-w-lg text-base leading-7 text-blue-950">{cta.text}</p>
+            <aside className="mt-12 rounded-2xl border border-line bg-tint p-5 sm:p-7">
+              <p className="max-w-lg text-base leading-7 text-ink">{cta.text}</p>
               <Link
                 href={cta.href}
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-blue-800 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-800"
+                className="btn-primary mt-4"
               >
                 {cta.label}
                 <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
@@ -155,16 +154,16 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
 
           {related.length > 0 && (
             <section className="mt-12">
-              <h2 className="text-xl font-semibold text-blue-950">Читайте также</h2>
+              <h2 className="text-xl font-semibold text-ink">Читайте также</h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 {related.map(({ title, href }) => (
                   <Link
                     key={href}
                     href={href}
-                    className="flex items-start justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm font-semibold leading-6 text-blue-950 transition-colors hover:border-blue-300 hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800"
+                    className="flex items-start justify-between gap-2 rounded-xl border border-line bg-canvas p-4 text-sm font-semibold leading-6 text-ink transition-colors hover:border-accent hover:bg-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     {title}
-                    <ArrowUpRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-blue-700" />
+                    <ArrowUpRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-accent" />
                   </Link>
                 ))}
               </div>

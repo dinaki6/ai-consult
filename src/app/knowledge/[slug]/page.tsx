@@ -61,7 +61,7 @@ export default function GuidePage({ params }: GuidePageProps) {
     >
       {related.length > 0 && (
         <div className="mt-16">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">Ещё в базе знаний</p>
+          <p className="meta text-muted">Ещё в базе знаний</p>
           <div className="mt-2">
             {related.map((item) => (
               <div key={item.slug}>

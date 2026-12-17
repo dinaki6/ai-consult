@@ -21,22 +21,22 @@ export default function RoiGuidePage() {
   const sections = Array.from(guide.content.matchAll(/^## (.+)$/gm), match => match[1]);
   const links = sections.map(title => (
     <li key={title}>
-      <a href={`#${anchor(title)}`} className="block py-1 leading-snug text-slate-300 hover:text-wine-soft focus-visible:text-wine-soft">{title}</a>
+      <a href={`#${anchor(title)}`} className="block py-1 leading-snug text-copy hover:text-accent focus-visible:text-accent">{title}</a>
     </li>
   ));
 
   return (
     <article className="shell py-10 lg:py-14">
-      <Link href="/knowledge" className="text-sm text-wine-soft hover:underline">← База знаний</Link>
+      <Link href="/knowledge" className="text-sm text-accent hover:underline">← База знаний</Link>
       <div className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)] lg:gap-x-12">
-        <h1 className="max-w-3xl text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.1] tracking-tight text-white">{guide.title}</h1>
-        <nav aria-label="Содержание статьи" className="self-start rounded-2xl border border-white/10 bg-graphite-800 p-5 text-sm lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
+        <h1 className="max-w-3xl text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.1] tracking-tight text-ink">{guide.title}</h1>
+        <nav aria-label="Содержание статьи" className="self-start rounded-2xl border border-line bg-surface p-5 text-sm lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
           <details className="lg:hidden">
-            <summary className="cursor-pointer font-semibold text-white">Содержание статьи</summary>
+            <summary className="cursor-pointer font-semibold text-ink">Содержание статьи</summary>
             <ul className="mt-3 space-y-1">{links}</ul>
           </details>
           <div className="hidden lg:block">
-            <p className="mb-3 font-semibold text-white">Содержание статьи</p>
+            <p className="mb-3 font-semibold text-ink">Содержание статьи</p>
             <ul className="space-y-1">{links}</ul>
           </div>
         </nav>

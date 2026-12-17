@@ -89,3 +89,26 @@ export function MailIcon(props: IconProps) {
   );
 }
 
+export function Layers(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinejoin="round" strokeLinecap="round" aria-hidden="true" {...props}>
+      <path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5" />
+    </svg>
+  );
+}
+
+export function Document(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinejoin="round" strokeLinecap="round" aria-hidden="true" {...props}>
+      <path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6" />
+    </svg>
+  );
+}
+
+export function Book(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinejoin="round" strokeLinecap="round" aria-hidden="true" {...props}>
+      <path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15" />
+    </svg>
+  );
+}

@@ -15,52 +15,46 @@ export default function CasesPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-white/[0.06]">
-        <div className="pointer-events-none absolute inset-0 bg-grid-lines bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_80%_at_30%_0%,#000_20%,transparent_100%)]" />
-        <div className="pointer-events-none absolute -top-40 left-1/4 h-[380px] w-[560px] rounded-full bg-wine/[0.16] blur-[110px]" />
-
-        <div className="shell relative py-16 lg:py-24">
-          <nav aria-label="Хлебные крошки" className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
-            <Link href="/" className="transition hover:text-wine-soft">
+      <section className="relative bg-canvas border-b border-line">
+        <div className="shell relative py-10 lg:py-16">
+          <nav aria-label="Хлебные крошки" className="flex flex-wrap items-center gap-2 meta text-muted">
+            <Link href="/" className="transition hover:text-accent">
               Главная
             </Link>
-            <span className="text-slate-700">/</span>
-            <span className="text-slate-300">Кейсы</span>
+            <span className="text-copy">/</span>
+            <span className="text-copy">Кейсы</span>
           </nav>
-
           <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               <div className="flex items-center gap-3">
-                <span className="h-px w-7 bg-wine/50" />
-                <span className="label-mono">Портфолио</span>
+                <span className="h-px w-7 bg-accent" />
+                <span className="eyebrow">Портфолио</span>
               </div>
-              <h1 className="mt-5 max-w-3xl text-[clamp(2.2rem,5vw,3.8rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-white">
-                ИИ, который уже <span className="text-wine-soft">работает</span>
+              <h1 className="mt-5 max-w-3xl text-[clamp(2.2rem,5vw,3.8rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink">
+                ИИ, который уже <span className="text-accent">работает</span>
               </h1>
-              <p className="mt-6 max-w-xl text-[15px] leading-7 text-slate-400">
+              <p className="mt-6 max-w-xl text-[15px] leading-7 text-muted">
                 Собрали проекты, где автоматизация дала измеримый эффект: сократила ручную работу, ускорила сделки и
                 освободила время команды.
               </p>
             </div>
-
-            <div className="flex gap-10 border-t border-white/10 pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+            <div className="flex gap-10 border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
               <div>
-                <p className="font-mono text-[22px] tracking-tight text-white">{String(cases.length).padStart(2, "0")}</p>
-                <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">кейсов</p>
+                <p className="text-[22px] tracking-tight text-ink">{String(cases.length).padStart(2, "0")}</p>
+                <p className="mt-1.5 meta text-muted">кейсов</p>
               </div>
               <div>
-                <p className="font-mono text-[22px] tracking-tight text-wine-soft">4–6</p>
-                <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500">недель до запуска</p>
+                <p className="text-[22px] tracking-tight text-accent">4–6</p>
+                <p className="mt-1.5 meta text-muted">недель до запуска</p>
               </div>
             </div>
           </div>
         </div>
       </section>
-
       <section className="shell py-16 lg:py-24">
-        <div className="flex items-center justify-between border-b border-white/[0.08] pb-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">Все проекты</p>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-600">
+        <div className="flex items-center justify-between border-b border-line pb-5">
+          <p className="meta text-muted">Все проекты</p>
+          <p className="meta text-muted">
             {String(cases.length).padStart(2, "0")} / {String(cases.length).padStart(2, "0")}
           </p>
         </div>
@@ -72,27 +66,25 @@ export default function CasesPage() {
             ))}
           </div>
         ) : (
-          <div className="mt-8 rounded-2xl border border-dashed border-white/15 p-12 text-center">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-wine-soft">empty</p>
-            <h2 className="mt-4 text-xl font-semibold text-white">Кейсы скоро появятся</h2>
-            <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-slate-400">
-              Добавьте MDX-файл в папку <code className="text-wine-soft">content/cases/</code> — карточка появится здесь
+          <div className="mt-8 rounded-2xl border border-dashed border-line p-12 text-center">
+            <p className="meta text-accent">Пока нет публикаций</p>
+            <h2 className="mt-4 text-xl font-semibold text-ink">Кейсы скоро появятся</h2>
+            <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-muted">
+              Добавьте MDX-файл в папку <code className="text-accent">content/cases/</code> — карточка появится здесь
               автоматически.
             </p>
           </div>
         )}
       </section>
-
       <section className="shell pb-20 lg:pb-28">
-        <div className="relative overflow-hidden rounded-3xl border border-wine/20 bg-gradient-to-br from-wine/[0.20] via-white/[0.02] to-transparent px-7 py-12 sm:px-12">
-          <div className="pointer-events-none absolute -right-24 -top-32 h-[320px] w-[320px] rounded-full bg-wine/25 blur-[90px]" />
-          <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+        <div className="relative overflow-hidden rounded-3xl border border-line bg-tint px-7 py-12 sm:px-12">
+          <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-wine-soft/80">Следующий результат</p>
-              <h2 className="mt-4 text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight tracking-tight text-white">
+              <p className="meta text-accent">Следующий результат</p>
+              <h2 className="mt-4 text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight tracking-tight text-ink">
                 Хотите такой же эффект в своём процессе?
               </h2>
-              <p className="mt-3 text-sm leading-6 text-slate-400">
+              <p className="mt-3 text-sm leading-6 text-muted">
                 Разберём задачу, оценим потенциал и предложим первый сценарий автоматизации.
               </p>
             </div>
@@ -103,7 +95,7 @@ export default function CasesPage() {
           </div>
           <a
             href="mailto:ai-consult@yandex.ru"
-            className="absolute right-8 top-8 hidden items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-slate-500 transition hover:text-wine-soft lg:flex"
+            className="absolute right-8 top-8 hidden items-center gap-2 meta text-muted transition hover:text-accent lg:flex"
           >
             ai-consult@yandex.ru
             <ArrowUpRight className="h-3 w-3" />

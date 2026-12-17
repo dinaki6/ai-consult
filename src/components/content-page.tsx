@@ -43,50 +43,45 @@ export function ContentPage({
 
   return (
     <article>
-      <section className="relative overflow-hidden border-b border-white/[0.06]">
-        <div className="pointer-events-none absolute inset-0 bg-grid-lines bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_80%_at_25%_0%,#000_20%,transparent_100%)]" />
-        <div className="pointer-events-none absolute -top-40 left-1/3 h-[360px] w-[500px] rounded-full bg-wine/[0.18] blur-[110px]" />
-
-        <div className="shell relative py-14 lg:py-20">
+      <section className="relative bg-canvas border-b border-line">
+        <div className="shell max-w-[832px] py-10 lg:py-14">
           <nav
             aria-label="Хлебные крошки"
-            className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500"
+            className="flex flex-wrap items-center gap-2 meta text-muted"
           >
-            <Link href="/" className="transition hover:text-wine-soft">
+            <Link href="/" className="transition hover:text-accent">
               Главная
             </Link>
-            <span className="text-slate-700">/</span>
-            <Link href={backHref} className="transition hover:text-wine-soft">
+            <span className="text-copy">/</span>
+            <Link href={backHref} className="transition hover:text-accent">
               {backLabel}
             </Link>
-            <span className="text-slate-700">/</span>
-            <span className="max-w-[220px] truncate text-slate-300">{title}</span>
+            <span className="text-copy">/</span>
+            <span className="text-copy">{title}</span>
           </nav>
-
           <div className="mt-12 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[10px] uppercase tracking-[0.14em]">
-              <span className="flex items-center gap-2 text-wine-soft">
-                <span className="h-1.5 w-1.5 rounded-full bg-wine-soft shadow-[0_0_10px_rgba(200,131,139,0.9)]" />
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 meta">
+              <span className="flex items-center gap-2 text-accent">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                 {eyebrow}
               </span>
               {meta.map((item) => (
-                <span key={item} className="rounded-full border border-white/10 px-2.5 py-1 text-slate-400">
+                <span key={item} className="rounded-full border border-line px-2.5 py-1 text-muted">
                   {item}
                 </span>
               ))}
-              <span className="text-slate-500">{formatDate(date)}</span>
+              <span className="text-muted">{formatDate(date)}</span>
               {readingTime && (
                 <>
-                  <span className="h-0.5 w-0.5 rounded-full bg-slate-600" />
-                  <span className="text-slate-500">{readingTime}</span>
+                  <span className="h-0.5 w-0.5 rounded-full bg-muted" />
+                  <span className="text-muted">{readingTime}</span>
                 </>
               )}
             </div>
-
-            <h1 className="mt-5 text-[clamp(2rem,4.6vw,3.4rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-white">
+            <h1 className="mt-5 text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
               {title}
             </h1>
-            <p className="mt-6 text-[16px] leading-7 text-slate-400">{excerpt}</p>
+            <p className="mt-6 text-[16px] leading-7 text-muted">{excerpt}</p>
 
             {topicItems.length > 0 && (
               <div className="mt-7 flex flex-wrap gap-2">
@@ -94,7 +89,7 @@ export function ContentPage({
                   <Link
                     key={topic.slug}
                     href={`/topics/${topic.slug}`}
-                    className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400 transition hover:border-wine/40 hover:text-wine-soft"
+                    className="rounded-full border border-line bg-surface px-3 py-1.5 meta text-muted transition hover:border-accent hover:text-accent"
                   >
                     {topic.title}
                   </Link>
@@ -104,22 +99,19 @@ export function ContentPage({
           </div>
         </div>
       </section>
-
-      <section className="shell py-16 lg:py-24">
+      <section className="shell py-10 lg:py-14">
         <div className="mx-auto max-w-3xl">
           <div className="mb-10 flex items-center gap-3">
-            <span className="h-px w-10 bg-wine/60" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">Материал</span>
+            <span className="h-px w-10 bg-accent" />
+            <span className="meta text-muted">Материал</span>
           </div>
-
           <div className="prose-case">
             <MDXRemote source={content} components={mdxComponents} />
           </div>
-
-          <div className="mt-16 flex flex-col gap-6 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-16 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
             <Link
               href={backHref}
-              className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400 transition hover:text-wine-soft"
+              className="inline-flex flex-wrap items-center gap-2 meta text-muted transition hover:text-accent"
             >
               ← {backLabel}
             </Link>
