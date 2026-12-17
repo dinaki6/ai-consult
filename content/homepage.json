@@ -1,0 +1,22 @@
+{
+  "featured": "/blog/vnedrenie-ii-v-biznes-s-chego-nachat",
+  "stories": {
+    "/blog/vnedrenie-ii-v-biznes-s-chego-nachat": {
+      "cover": "/blog/02-featured-column-cover.webp",
+      "continueThrough": "Каждый день появляется что-то новое"
+    }
+  },
+  "summaries": {
+    "pochemu-ii-piloty-ne-dohodyat-do-prodakshena": "Как перейти от демонстрации к работающему решению."
+  },
+  "guideTitles": {
+    "roi-vnedreniya-ii-v-biznes": "Как рассчитать окупаемость внедрения ИИ",
+    "kak-opisat-ii-assistenta": "Как описать ИИ-ассистента"
+  },
+  "cases": {
+    "first-case": {
+      "label": "Логистика",
+      "description": "От входящей заявки до подготовки сделки в CRM."
+    }
+  }
+}

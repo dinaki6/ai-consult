@@ -5,12 +5,18 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, CloseIcon, MenuIcon } from "@/components/icons";
 
-const NAV_ITEMS = [
+const SHARED_NAV = [
   { href: "/services", label: "Услуги" },
   { href: "/cases", label: "Кейсы" },
   { href: "/articles", label: "Статьи" },
-  { href: "/knowledge", label: "База знаний" },
-  { href: "/blog", label: "Блог" },
+];
+const knowledge = { href: "/knowledge", label: "База знаний" };
+const blog = { href: "/blog", label: "Блог" };
+const NAV_ITEMS = [...SHARED_NAV, knowledge, blog];
+
+const HOME_NAV = [
+  ...SHARED_NAV, blog, knowledge,
+  { href: "/topics", label: "Темы" },
 ];
 
 function LogoMark() {
@@ -42,6 +48,26 @@ export function SiteHeader() {
     }
     return pathname === base || pathname.startsWith(`${base}/`);
   };
+
+  if (pathname === "/") {
+    return (
+      <header className="border-b border-line bg-surface">
+        <div className="mx-auto flex min-h-[68px] w-[91%] max-w-[1000px] flex-wrap items-center justify-between gap-2 py-3">
+          <Link href="/" className="flex items-center gap-2 text-lg font-extrabold tracking-tight [&>svg]:h-8 [&>svg]:w-8" aria-label="AI Consult — на главную">
+            <LogoMark /> AI Consult
+          </Link>
+          <nav aria-label="Основная навигация" className="order-last flex w-full flex-wrap justify-between gap-x-2 gap-y-1 border-t pt-2 text-xs font-semibold md:order-none md:w-auto md:gap-4 md:border-0 md:pt-0 md:text-[13px]">
+            {HOME_NAV.map(({ href, label }) => (
+              <Link key={href} href={href} className="py-1 hover:text-accent">{label}</Link>
+            ))}
+          </nav>
+          <Link href="/services#contact" className="inline-flex items-center gap-1 py-1 text-xs font-bold text-accent hover:underline">
+            Консультация <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </header>
+    );
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-surface">

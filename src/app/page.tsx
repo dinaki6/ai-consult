@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArticleCard } from "@/components/article-card";
-import { CaseCard } from "@/components/case-card";
-import { GuideRow } from "@/components/guide-row";
-import { ArrowRight, ArrowUpRight, Book, Chart, Document, Layers, MailIcon } from "@/components/icons";
-import { SectionHeading } from "@/components/section-heading";
-import { TopicCard } from "@/components/topic-card";
-import { getAllArticles } from "@/lib/articles";
+import { FeaturedStory } from "@/components/featured-story";
+import { ArrowRight, ArrowUpRight } from "@/components/icons";
 import { getAllCases } from "@/lib/cases";
+import { articleTopic, homepage, homePublications } from "@/lib/homepage";
 import { getAllGuides } from "@/lib/knowledge";
-import { TOPICS } from "@/lib/topics";
 
 export const metadata: Metadata = {
   title: "Практический ИИ для бизнеса",
@@ -17,262 +12,131 @@ export const metadata: Metadata = {
     "Практический ИИ для бизнеса. Кейсы внедрения, статьи, руководства и темы: автоматизация, стратегия, аналитика и клиентский сервис.",
 };
 
+function SectionTitle({ title, href, link = "Все" }: { title: string; href: string; link?: string }) {
+  return (
+    <div className="mb-3.5 mt-[17px] flex items-center justify-between gap-3">
+      <h2 className="text-[22px] font-bold leading-tight tracking-[-0.035em]">{title}</h2>
+      <Link href={href} aria-label={`${link} — ${title}`}
+        className="inline-flex min-h-6 items-center gap-1 text-xs font-bold text-accent hover:underline">
+        {link} <ArrowRight className="h-4 w-4" />
+      </Link>
+    </div>
+  );
+}
+
+function ConsultationLink({ children }: { children: string }) {
+  return (
+    <Link href="/services#contact" className="btn-primary shrink-0 gap-2 rounded-md px-4 py-[11px] text-xs">
+      {children} <ArrowUpRight className="h-4 w-4" />
+    </Link>
+  );
+}
+
+function Publications() {
+  const { featured, latest } = homePublications();
+  return (
+    <section id="articles">
+      <SectionTitle title="Публикации" href="/articles" link="Все материалы" />
+      <div className="grid items-start gap-4 min-[720px]:grid-cols-[1.95fr_1fr] lg:gap-6">
+        {featured && <FeaturedStory story={featured} />}
+        {latest.length > 0 && (
+          <aside className="pt-0.5">
+            <h3 className="text-xs font-bold text-accent">Последние статьи</h3>
+            {latest.map((article, index) => (
+              <Link key={article.slug} href={`/articles/${article.slug}`}
+                className="group block border-b py-[13px] last:border-0">
+                <span className="text-xs text-muted">{articleTopic(article)} · {article.readingTime}</span>
+                <h4 className="mb-1.5 mt-1 text-[15px] font-bold leading-[1.35] tracking-tight group-hover:text-accent">
+                  {article.title}
+                </h4>
+                {index === 0 && (
+                  <p className="text-xs leading-relaxed text-muted">{homepage.summaries[article.slug] ?? article.excerpt}</p>
+                )}
+              </Link>
+            ))}
+          </aside>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function WorkBand() {
+  return (
+    <section className="mb-5 mt-[26px] grid items-center gap-5 rounded-lg bg-ink p-5 text-surface md:grid-cols-[1fr_1.15fr] md:gap-[26px] md:px-[26px] md:py-[22px]">
+      <div>
+        <span className="text-xs text-[var(--inverse-accent)]">Консалтинг и внедрение</span>
+        <h2 className="mb-[7px] mt-[5px] text-2xl font-bold leading-tight tracking-[-0.035em]">
+          <Link href="/services" className="underline-offset-4 hover:underline focus-visible:outline-surface">
+            От задачи бизнеса — к решению
+          </Link>
+        </h2>
+        <p className="text-xs leading-relaxed text-[var(--inverse-muted)]">Разбираем процессы, проверяем гипотезы и внедряем автоматизацию.</p>
+      </div>
+      <ul className="grid gap-3 min-[365px]:grid-cols-2">
+        {["ИИ-ассистенты", "Автоматизация", "Аналитика и отчётность", "Интеграции"].map((service) => (
+          <li key={service} className="flex items-center gap-2 border-b border-[var(--inverse-line)] pb-2 text-xs">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--inverse-marker)]" />
+            {service}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default function HomePage() {
-  const articles = getAllArticles();
-  const guides = getAllGuides();
-  const cases = getAllCases();
-
-  const latestArticles = articles.slice(0, 3);
-  const latestGuides = guides.slice(0, 3);
-  const latestCases = cases.slice(0, 2);
-
-  const indexItems = [
-    { href: "/services", icon: Layers, label: "Услуги", note: "Внедрение и аудит", count: "04" },
-    { href: "/cases", icon: Chart, label: "Кейсы", note: "Результаты в цифрах", count: String(cases.length).padStart(2, "0") },
-    { href: "/articles", icon: Document, label: "Статьи", note: "Практика и разборы", count: String(articles.length).padStart(2, "0") },
-    { href: "/knowledge", icon: Book, label: "База знаний", note: "Гайды и чек-листы", count: String(guides.length).padStart(2, "0") },
-  ];
+  const guides = getAllGuides().slice(0, 3);
+  const [project] = getAllCases();
+  const summary = project && homepage.cases[project.slug];
 
   return (
-    <>
-      <section className="bg-canvas">
-        <div className="shell grid items-center gap-6 py-10 md:grid-cols-[1.08fr_1fr] md:py-14 lg:py-16">
-          <div>
-            <p className="eyebrow flex items-center gap-3">
-              <span className="h-0.5 w-9 bg-accent" />
-              Практический ИИ
-            </p>
-            <h1 className="mt-6 text-[clamp(1.8rem,8.6vw,4rem)] font-bold leading-[1.09] tracking-[-0.045em] md:text-[clamp(2rem,4.85vw,4.1rem)]">
-              Практический ИИ, <br />
-              который можно <br />
-              <span className="text-accent">внедрить сегодня</span>
-            </h1>
-            <p className="mt-6 max-w-[32rem] text-base leading-7 text-muted lg:text-lg lg:leading-[1.65]">
-              Кейсы, статьи и руководства о том, как ИИ меняет реальные процессы: без хайпа, с метриками и понятными
-              следующими шагами.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3 max-[440px]:flex-col md:max-lg:[&>a]:flex-1 md:max-lg:[&>a]:px-2 md:max-lg:[&>a]:text-sm">
-              <Link href="/services" className="btn-primary">
-                Смотреть услуги <ArrowRight className="h-5 w-5" />
-              </Link>
-              <Link href="/knowledge" className="btn-ghost">
-                База знаний <ArrowUpRight className="h-5 w-5" />
-              </Link>
-            </div>
-          </div>
-          <div aria-hidden="true" className="mx-auto aspect-[6/5] w-full max-w-[320px] bg-[url('/layers.svg')] bg-contain bg-center bg-no-repeat md:max-w-none" />
+    <div className="mx-auto w-[91%] max-w-[1000px] text-sm leading-[1.55] tracking-[-0.012em]">
+      <section className="flex flex-col items-start justify-between gap-3 border-b py-[22px] sm:flex-row sm:items-end sm:gap-5 sm:pb-6 sm:pt-[27px]">
+        <div>
+          <h1 className="text-[clamp(28px,4.35vw,41px)] font-[750] leading-[1.13] tracking-[-0.045em]">
+            Практический ИИ для бизнеса
+          </h1>
+          <p className="mt-2 text-muted">Автоматизация процессов, аналитика и решения на основе ИИ.</p>
         </div>
-        <div className="shell">
-          <nav aria-label="Разделы сайта" className="panel index-grid grid sm:grid-cols-2 lg:grid-cols-4">
-            {indexItems.map(({ href, label, note, count, icon: Icon }) => (
-              <Link key={href} href={href} className="group rounded-2xl p-5 transition-colors hover:bg-tint sm:p-6 lg:p-7">
-                <div className="flex items-center justify-between text-accent">
-                  <Icon className="h-7 w-7" />
-                  <ArrowUpRight className="h-5 w-5 text-muted group-hover:text-accent" />
-                </div>
-                <div className="mt-5 flex items-center gap-3">
-                  <span className="text-xl font-bold tracking-tight group-hover:text-accent">{label}</span>
-                  <span className="rounded-md bg-tint px-2 py-0.5 text-xs font-bold tabular-nums text-accent">{count}</span>
-                </div>
-                <p className="mt-1 text-sm text-muted">{note}</p>
-              </Link>
-            ))}
-          </nav>
-          <div className="flex flex-wrap justify-between gap-4 py-6 text-sm font-semibold text-muted">
-            <nav aria-label="На этой странице" className="flex flex-wrap gap-x-6 gap-y-3">
-              <Link href="#articles" className="hover:text-accent">Статьи</Link>
-              <Link href="#knowledge" className="hover:text-accent">База знаний</Link>
-              <Link href="#topics" className="hover:text-accent">Темы</Link>
-              <Link href="#cases" className="hover:text-accent">Кейсы</Link>
-            </nav>
-            <a href="mailto:ai-consult@yandex.ru" className="inline-flex items-center gap-2 text-accent hover:underline">
-              <MailIcon className="h-4 w-4" /> ai-consult@yandex.ru
-            </a>
-          </div>
-        </div>
+        <ConsultationLink>Обсудить задачу</ConsultationLink>
       </section>
 
-      {/* ARTICLES */}
-      <section id="articles" className="scroll-mt-24 border-t border-line">
-        <div className="shell py-20 lg:py-24">
-          <SectionHeading
-            index="01"
-            label="Статьи"
-            title={
-              <>
-                Свежая <span className="text-accent">практика</span>
-              </>
-            }
-            description="Разбираем сценарии, метрики и ошибки на пути от ИИ-пилота к работающей системе."
-            action={
-              <Link href="/articles" className="group section-link">
-                Все статьи
-                <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </Link>
-            }
-          />
+      <Publications />
+      <WorkBand />
 
-          {latestArticles.length > 0 ? (
-            <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {latestArticles.map((article, index) => (
-                <ArticleCard key={article.slug} article={article} index={index + 1} />
-              ))}
-            </div>
-          ) : (
-            <div className="mt-10 rounded-2xl border border-dashed border-line p-10 text-center">
-              <p className="meta text-accent">Скоро</p>
-              <p className="mt-3 text-sm text-muted">Первые статьи уже готовятся.</p>
-            </div>
+      <div className="grid gap-4 sm:grid-cols-[1.05fr_0.95fr] sm:gap-[25px]">
+        <section id="knowledge">
+          <SectionTitle title="База знаний" href="/knowledge" />
+          {guides.map((guide) => (
+            <Link key={guide.slug} href={guide.path} className="flex items-center justify-between gap-4 border-b py-3 last:border-0 hover:text-accent">
+              <h3 className="font-semibold leading-snug tracking-tight">{homepage.guideTitles[guide.slug] ?? guide.title}</h3>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-accent" />
+            </Link>
+          ))}
+        </section>
+        <section id="cases">
+          <SectionTitle title="Кейсы" href="/cases" />
+          {project && (
+            <Link href={`/cases/${project.slug}`} className="group block rounded-md bg-canvas px-[19px] py-4">
+              <span className="text-xs font-bold text-accent">{summary?.label ?? project.client}</span>
+              <h3 className="my-1.5 text-lg font-bold leading-snug tracking-tight">{project.title}</h3>
+              {summary && <p className="mb-3 text-xs text-muted">{summary.description}</p>}
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-accent group-hover:underline">
+                Смотреть кейс <ArrowRight className="h-4 w-4" />
+              </span>
+            </Link>
           )}
+        </section>
+      </div>
+
+      <section className="my-6 flex flex-col items-start justify-between gap-5 rounded-lg bg-tint p-5 sm:flex-row sm:items-center sm:px-6">
+        <div>
+          <h2 className="text-xl font-bold tracking-[-0.035em]">Не знаете, с чего начать?</h2>
+          <p className="mt-1 text-xs text-muted">Обсудим вашу задачу на бесплатной консультации.</p>
         </div>
+        <ConsultationLink>Записаться</ConsultationLink>
       </section>
-
-      {/* KNOWLEDGE */}
-      <section id="knowledge" className="scroll-mt-24 border-t border-line bg-canvas">
-        <div className="shell py-20 lg:py-24">
-          <SectionHeading
-            index="02"
-            label="База знаний"
-            title={
-              <>
-                Руководства
-              </>
-            }
-            description="Чек-листы, шаблоны и практические гайды для подготовки процесса, данных и команды."
-            action={
-              <Link href="/knowledge" className="group section-link">
-                Все руководства
-                <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </Link>
-            }
-          />
-
-          {latestGuides.length > 0 ? (
-            <div className="mt-10 border-t border-line">
-              {latestGuides.map((guide) => (
-                <GuideRow key={guide.slug} guide={guide} />
-              ))}
-            </div>
-          ) : (
-            <div className="mt-10 rounded-2xl border border-dashed border-line p-10 text-center">
-              <p className="meta text-accent">Скоро</p>
-              <p className="mt-3 text-sm text-muted">База знаний наполняется.</p>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* TOPICS */}
-      <section id="topics" className="scroll-mt-24 border-t border-line">
-        <div className="shell py-20 lg:py-24">
-          <SectionHeading
-            index="03"
-            label="Темы"
-            title={
-              <>
-                Выберите <span className="text-accent">направление</span>
-              </>
-            }
-            description="Собрали материалы по темам, чтобы было проще найти близкий вам процесс."
-            action={
-              <Link href="/topics" className="group section-link">
-                Все темы
-                <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </Link>
-            }
-          />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {TOPICS.map((topic, index) => {
-              const count =
-                articles.filter((article) => article.topics.includes(topic.slug)).length +
-                guides.filter((guide) => guide.topics.includes(topic.slug)).length;
-
-              return <TopicCard key={topic.slug} topic={topic} count={count} index={index + 1} />;
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* CASES */}
-      <section id="cases" className="scroll-mt-24 border-t border-line bg-canvas">
-        <div className="shell py-20 lg:py-24">
-          <SectionHeading
-            index="04"
-            label="Кейсы"
-            title={
-              <>
-                Из <span className="text-accent">практики</span>
-              </>
-            }
-            description="Проекты, где автоматизация дала измеримый эффект: время, конверсия, стоимость обработки."
-            action={
-              <Link href="/cases" className="group section-link">
-                Все кейсы
-                <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </Link>
-            }
-          />
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
-            {latestCases.map((caseItem, index) => (
-              <CaseCard key={caseItem.slug} caseItem={caseItem} index={index + 1} />
-            ))}
-
-            {latestCases.length < 2 && (
-              <Link
-                href="/services#contact"
-                className="group flex min-h-[300px] flex-col justify-between rounded-2xl border border-dashed border-line p-7 transition duration-300 hover:border-accent hover:bg-tint"
-              >
-                <div className="flex items-start justify-between">
-                  <span className="meta text-muted">Следующий кейс</span>
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition duration-300 group-hover:border-accent group-hover:text-accent">
-                    <ArrowRight className="h-4 w-4" />
-                  </span>
-                </div>
-                <div>
-                  <h3 className="text-[22px] font-semibold leading-snug tracking-tight text-ink">
-                    Следующий кейс — <span className="text-accent">ваш бизнес</span>
-                  </h3>
-                  <p className="mt-3 text-sm leading-6 text-muted">
-                    Покажем, где ИИ окупится быстрее всего, и посчитаем эффект до старта.
-                  </p>
-                  <span className="mt-6 inline-flex items-center gap-2 meta text-accent">
-                    Обсудить проект
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </Link>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="border-t border-line">
-        <div className="shell py-16 lg:py-20">
-          <div className="relative overflow-hidden rounded-3xl border border-line bg-tint p-8 sm:p-12">
-            <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-xl">
-                <p className="meta text-accent">Работа с нами</p>
-                <h2 className="mt-4 text-[clamp(1.6rem,3vw,2.2rem)] font-semibold leading-tight tracking-tight text-ink">
-                  Обсудим, где ИИ окупится в вашем бизнесе
-                </h2>
-                <p className="mt-3 text-sm leading-6 text-muted">
-                  30 минут разбора: найдём 2–3 сценария автоматизации и честно скажем, где ИИ пока не нужен.
-                </p>
-              </div>
-              <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-                <Link href="/services#contact" className="btn-primary">
-                  Обсудить проект
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link href="/services" className="btn-ghost">
-                  Услуги и подход
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }
