@@ -1,3 +1,4 @@
+import { Publication, publicationMetadata } from "@/components/publication";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -21,6 +22,8 @@ export function generateMetadata({ params }: ArticlePageProps): Metadata {
     return { title: "Статья не найдена" };
   }
 
+  if (article.analytics) return publicationMetadata(article.analytics, `/articles/${article.slug}`);
+
   return {
     title: article.title,
     description: article.excerpt,
@@ -38,6 +41,8 @@ export default function ArticlePage({ params }: ArticlePageProps) {
   if (!article) {
     notFound();
   }
+
+  if (article.analytics) return <Publication post={article.analytics} section="articles" />;
 
   const related = getAllArticles()
     .filter((item) => item.slug !== article.slug)

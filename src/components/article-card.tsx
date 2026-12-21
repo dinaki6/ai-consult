@@ -1,3 +1,4 @@
+import { BlogPostCover } from "./blog-post";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import type { Article } from "@/lib/articles";
@@ -20,14 +21,20 @@ export function ArticleCard({ article, index }: ArticleCardProps) {
       <div className="flex items-center justify-between gap-4 meta">
         <span className="flex items-center gap-2 text-accent">
           <span className="h-1 w-1 rounded-full bg-accent" />
-          Статья{typeof index === "number" ? ` · ${String(index).padStart(2, "0")}` : ""}
+          {article.analytics?.rubric ?? "Статья"}{typeof index === "number" ? ` · ${String(index).padStart(2, "0")}` : ""}
         </span>
-        <span className="text-muted">{formatDate(article.date)}</span>
+        <span className="text-muted">{formatDate(article.date) || "На согласовании"}</span>
       </div>
 
-      <h3 className="mt-6 text-[20px] font-semibold leading-snug tracking-tight text-ink transition duration-300 group-hover:text-accent">
-        {article.title}
-      </h3>
+      <div className="mt-6 flex items-start gap-2">
+        <h3 className="flex-1 text-[20px] font-semibold leading-snug tracking-tight text-ink transition duration-300 group-hover:text-accent">
+          {article.title}
+        </h3>
+        {article.analytics?.cardCover && (
+          <BlogPostCover cover={article.analytics.cardCover} sizes="84px"
+            className="aspect-square w-1/4 max-w-[84px] rounded-xl object-cover object-right" />
+        )}
+      </div>
       <p className="mt-3 text-sm leading-6 text-muted">{article.excerpt}</p>
       <div className="mt-auto pt-7">
         {topics.length > 0 && (

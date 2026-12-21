@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/knowledge",
     "/services",
     "/topics",
-    ...getArticleSlugs().map((slug) => `/articles/${slug}`),
+    ...getArticleSlugs(false).map((slug) => `/articles/${slug}`),
     ...getCaseSlugs().map((slug) => `/cases/${slug}`),
     ...getAllGuides().map(({ path }) => path),
     ...TOPICS.map(({ slug }) => `/topics/${slug}`),
