@@ -1,3 +1,4 @@
+import { isBlogPreview, type BlogPost } from "./blog";
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
@@ -21,6 +22,7 @@ export type Article = {
   topics: string[];
   readingTime: string;
   content: string;
+  analytics?: BlogPost;
 };
 
 function isMdxFile(fileName: string): boolean {
@@ -52,10 +54,11 @@ function readArticleFile(fileName: string): Article {
     topics: toStringArray(frontmatter.topics),
     readingTime: frontmatter.readingTime ?? "5 мин",
     content,
+    analytics: data.layout === "analytics" ? { ...data, slug, content } as BlogPost : undefined,
   };
 }
 
-export function getAllArticles(): Article[] {
+export function getAllArticles(includeDrafts = isBlogPreview): Article[] {
   if (!fs.existsSync(ARTICLES_DIRECTORY)) {
     return [];
   }
@@ -64,7 +67,11 @@ export function getAllArticles(): Article[] {
     .readdirSync(ARTICLES_DIRECTORY)
     .filter(isMdxFile)
     .map(readArticleFile)
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    .filter((article) => includeDrafts || article.date)
+    .sort((a, b) => {
+      if (!a.date || !b.date) return Number(Boolean(a.date)) - Number(Boolean(b.date));
+      return b.date.localeCompare(a.date);
+    });
 }
 
 export function getArticleBySlug(slug: string): Article | null {
@@ -75,8 +82,8 @@ export function getArticleBySlug(slug: string): Article | null {
   return getAllArticles().find((article) => article.slug === slug) ?? null;
 }
 
-export function getArticleSlugs(): string[] {
-  return getAllArticles().map((article) => article.slug);
+export function getArticleSlugs(includeDrafts = isBlogPreview): string[] {
+  return getAllArticles(includeDrafts).map((article) => article.slug);
 }
 
 export function getArticlesByTopic(topicSlug: string): Article[] {

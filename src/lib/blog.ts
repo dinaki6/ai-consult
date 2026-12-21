@@ -18,7 +18,7 @@ type BlogFrontmatter = {
   title: string;
   rubric: string;
   author: string;
-  byline: string;
+  byline?: string;
   date: string;
   readingTime: string;
   excerpt: string;
